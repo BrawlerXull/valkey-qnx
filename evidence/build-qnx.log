@@ -1,0 +1,365 @@
+$ QNX_SDP_IMAGE=qnxport/sdp:8.0 ./build.sh
+== clone https://github.com/valkey-io/valkey @ 9.2.2
+Cloning into './build/valkey'...
+remote: Enumerating objects: 2159, done.
+remote: Counting objects: 100% (2159/2159), done.
+remote: Compressing objects: 100% (1717/1717), done.
+remote: Total 2159 (delta 594), reused 1114 (delta 409), pack-reused 0 (from 0)
+Receiving objects: 100% (2159/2159), 5.54 MiB | 7.47 MiB/s, done.
+Resolving deltas: 100% (594/594), done.
+Note: switching to 'c949477343c6fcdd984530d905f8b73f35951da8'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+== apply valkey-9.2.2-qnx.patch
+== build in qnxport/sdp:8.0
+make: Entering directory '/work/src'
+    CC Makefile.dep
+rm -rf valkey-server valkey-sentinel valkey-cli valkey-benchmark valkey-check-rdb valkey-check-aof valkey-unit-gtests libvalkey.a trace/*.o trace/*.d *.o *.gcda *.gcno *.gcov valkey.info lcov-html Makefile.dep *.so
+rm -f acl.d adlist.d ae.d allocator_defrag.d anet.d aof.d bgiteration.d bio.d bitops.d blocked.d call_reply.d childinfo.d cluster.d cluster_legacy.d cluster_migrateslots.d cluster_slot_stats.d commandlog.d commands.d compression.d compression_lz4.d compression_zstd.d compression_stream.d config.d connection.d crc16.d crc16_slottable.d crc64.d crccombine.d crcspeed.d db.d debug.d defrag.d entry.d eval.d evict.d expire.d fbtree.d fifo.d forkless.d functions.d geo.d geohash.d geohash_helper.d hashtable.d hotkeys.d space_saving.d hyperloglog.d intset.d io_threads.d kvstore.d latency.d lazyfree.d listpack.d localtime.d logreqres.d lolwut.d lolwut5.d lolwut6.d lolwut9.d lrulfu.d lzf_c.d lzf_d.d memory_prefetch.d memtest.d module.d monotonic.d mt19937-64.d multi.d mutexqueue.d networking.d notify.d object.d ordered_index.d pqsort.d pubsub.d quicklist.d rand.d rax.d rdb.d rdb_transcoder.d rdma.d release.d replication.d resp_parser.d rio.d script.d scripting_engine.d sds.d sentinel.d server.d setcpuaffinity.d setproctitle.d sha1.d sha256.d siphash.d socket.d sort.d sparkline.d strl.d syncio.d syscheck.d t_hash.d t_list.d t_path_hash.d t_set.d t_stream.d t_string.d t_zset.d threads_mngr.d timeout.d tls.d tracking.d unix.d util.d valkey-check-aof.d valkey-check-rdb.d valkey_strtod.d vector.d vset.d ziplist.d zipmap.d zmalloc.d queues.d throttle_token_bucket.d stat_calc.d throttle_repl.d throttle.d trace/trace.d trace/trace_aof.d trace/trace_cluster.d trace/trace_commands.d trace/trace_db.d trace/trace_rdb.d trace/trace_server.d adlist.d ae.d anet.d cli_commands.d cli_common.d crc16.d crc64.d crccombine.d crcspeed.d hashtable.d monotonic.d mt19937-64.d release.d sds.d serverassert.d sha256.d siphash.d strl.d util.d valkey-cli.d valkey_strtod.d zmalloc.d adlist.d ae.d anet.d cli_common.d crc16.d crc16_slottable.d crc64.d crccombine.d crcspeed.d fuzzer_client.d fuzzer_command_generator.d hashtable.d monotonic.d mt19937-64.d release.d sds.d serverassert.d sha256.d siphash.d strl.d util.d valkey-benchmark.d valkey-benchmark-dataset.d valkey_strtod.d zmalloc.d
+(cd modules/lua && make clean)
+    GEN commands.def
+make[1]: Entering directory '/work/src/modules/lua'
+rm -f *.so *.a *.d debug_lua.o engine_lua.o function_lua.o list.o script_lua.o
+make[1]: Leaving directory '/work/src/modules/lua'
+(cd ../deps && make distclean)
+make[1]: Entering directory '/work/deps'
+Processing json files...
+Linking container command to subcommands...
+Checking all commands...
+Generating commands.def...
+All done, exiting.
+(cd libvalkey && make clean) > /dev/null || true
+(cd linenoise && make clean) > /dev/null || true
+(cd lua && make clean) > /dev/null || true
+(cd jemalloc && [ -f Makefile ] && make distclean) > /dev/null || true
+(cd hdr_histogram && make clean) > /dev/null || true
+(cd fpconv && make clean) > /dev/null || true
+(cd lz4 && make clean) > /dev/null || true
+(rm -f .make-*)
+make[1]: Leaving directory '/work/deps'
+(cd modules && make clean)
+make[1]: Entering directory '/work/src/modules'
+rm -rf *.xo *.so
+make[1]: Leaving directory '/work/src/modules'
+(cd ../tests/modules && make clean)
+make[1]: Entering directory '/work/tests/modules'
+rm -f commandfilter.so commandresult.so basics.so testrdb.so fork.so infotest.so propagate.so misc.so hooks.so blockonkeys.so blockonbackground.so scan.so datatype.so datatype2.so auth.so keyspace_events.so pathhash_notifications.so block_keyspace_notification.so blockedclient.so getkeys.so getchannels.so test_lazyfree.so timer.so defragtest.so defragunload.so keyspecs.so hash.so hash_stringref.so zset.so stream.so mallocsize.so aclcheck.so list.so subcommands.so reply.so cmdintrospection.so eventloop.so moduleconfigs.so moduleconfigstwo.so moduleparameter.so publish.so usercall.so postnotifications.so moduleauthtwo.so rdbloadsave.so crash.so cluster.so hellovalkey.so helloscripting.so unsupported_features.so deferred_reply.so pausetest.so commandfilter.xo commandresult.xo basics.xo testrdb.xo fork.xo infotest.xo propagate.xo misc.xo hooks.xo blockonkeys.xo blockonbackground.xo scan.xo datatype.xo datatype2.xo auth.xo keyspace_events.xo pathhash_notifications.xo block_keyspace_notification.xo blockedclient.xo getkeys.xo getchannels.xo test_lazyfree.xo timer.xo defragtest.xo defragunload.xo keyspecs.xo hash.xo hash_stringref.xo zset.xo stream.xo mallocsize.xo aclcheck.xo list.xo subcommands.xo reply.xo cmdintrospection.xo eventloop.xo moduleconfigs.xo moduleconfigstwo.xo moduleparameter.xo publish.xo usercall.xo postnotifications.xo moduleauthtwo.xo rdbloadsave.xo crash.xo cluster.xo hellovalkey.xo helloscripting.xo unsupported_features.xo deferred_reply.xo pausetest.xo
+make[1]: Leaving directory '/work/tests/modules'
+(cd unit && make clean)
+make[1]: Entering directory '/work/src/unit'
+Makefile:114: *** googletest not found. Install gtest or set GTEST_CFLAGS/GTEST_LIBS explicitly.  Stop.
+make[1]: Leaving directory '/work/src/unit'
+(rm -f .make-*)
+make: [Makefile:865: distclean] Error 2 (ignored)
+(find unit -type d -name __pycache__ -exec rm -rf {} +)
+echo STD=-pedantic -std=gnu11 >> .make-settings
+echo WARN=-Wall -W -Wno-missing-field-initializers -Werror=deprecated-declarations -Wstrict-prototypes -Werror=undef >> .make-settings
+echo OPT=-O2 >> .make-settings
+echo PROG_SUFFIX= >> .make-settings
+echo MALLOC=libc >> .make-settings
+echo BUILD_TLS=no >> .make-settings
+echo OPENSSL_PREFIX= >> .make-settings
+echo BUILD_RDMA= >> .make-settings
+echo BUILD_ZSTD=no >> .make-settings
+echo ZSTD_PREFIX= >> .make-settings
+echo USE_SYSTEMD=no >> .make-settings
+echo BUILD_LUA= >> .make-settings
+echo USE_LIBBACKTRACE=no >> .make-settings
+echo LIBBACKTRACE_PREFIX= >> .make-settings
+echo CFLAGS=-funwind-tables >> .make-settings
+echo LDFLAGS= >> .make-settings
+echo CPPFLAGS= >> .make-settings
+echo SERVER_CFLAGS= >> .make-settings
+echo SERVER_LDFLAGS= >> .make-settings
+echo PREV_FINAL_CFLAGS=-pedantic -std=gnu11 -Wall -W -Wno-missing-field-initializers -Werror=deprecated-declarations -Wstrict-prototypes -Werror=undef -O2 -g -ggdb -funwind-tables   -DFD_SETSIZE=16384 -I../deps/libvalkey/include -I../deps/linenoise -I../deps/hdr_histogram -I../deps/fpconv -I../deps/fast_float -I../deps/lz4 -DLUA_ENABLED -DSTATIC_LUA=1 >> .make-settings
+echo PREV_FINAL_LDFLAGS= -O2  -g -ggdb -rdynamic -N8M >> .make-settings
+echo ENGINE_SERVER_OBJ=acl.o adlist.o ae.o allocator_defrag.o anet.o aof.o bgiteration.o bio.o bitops.o blocked.o call_reply.o childinfo.o cluster.o cluster_legacy.o cluster_migrateslots.o cluster_slot_stats.o commandlog.o commands.o compression.o compression_lz4.o compression_zstd.o compression_stream.o config.o connection.o crc16.o crc16_slottable.o crc64.o crccombine.o crcspeed.o db.o debug.o defrag.o entry.o eval.o evict.o expire.o fbtree.o fifo.o forkless.o functions.o geo.o geohash.o geohash_helper.o hashtable.o hotkeys.o space_saving.o hyperloglog.o intset.o io_threads.o kvstore.o latency.o lazyfree.o listpack.o localtime.o logreqres.o lolwut.o lolwut5.o lolwut6.o lolwut9.o lrulfu.o lzf_c.o lzf_d.o memory_prefetch.o memtest.o module.o monotonic.o mt19937-64.o multi.o mutexqueue.o networking.o notify.o object.o ordered_index.o pqsort.o pubsub.o quicklist.o rand.o rax.o rdb.o rdb_transcoder.o rdma.o release.o replication.o resp_parser.o rio.o script.o scripting_engine.o sds.o sentinel.o server.o setcpuaffinity.o setproctitle.o sha1.o sha256.o siphash.o socket.o sort.o sparkline.o strl.o syncio.o syscheck.o t_hash.o t_list.o t_path_hash.o t_set.o t_stream.o t_string.o t_zset.o threads_mngr.o timeout.o tls.o tracking.o unix.o util.o valkey-check-aof.o valkey-check-rdb.o valkey_strtod.o vector.o vset.o ziplist.o zipmap.o zmalloc.o queues.o throttle_token_bucket.o stat_calc.o throttle_repl.o throttle.o trace/trace.o trace/trace_aof.o trace/trace_cluster.o trace/trace_commands.o trace/trace_db.o trace/trace_rdb.o trace/trace_server.o >> .make-settings
+(cd ../deps && make libvalkey linenoise hdr_histogram fpconv lz4 gtest-parallel)
+make[1]: Entering directory '/work/deps'
+(cd libvalkey && make clean) > /dev/null || true
+(cd linenoise && make clean) > /dev/null || true
+(cd lua && make clean) > /dev/null || true
+(cd jemalloc && [ -f Makefile ] && make distclean) > /dev/null || true
+(cd hdr_histogram && make clean) > /dev/null || true
+(cd fpconv && make clean) > /dev/null || true
+(cd lz4 && make clean) > /dev/null || true
+(rm -f .make-*)
+(echo "" > .make-cflags)
+(echo "" > .make-ldflags)
+MAKE fpconv
+cd fpconv && make CFLAGS="-fPIC "
+MAKE lz4
+cd lz4 && make CFLAGS=""
+MAKE linenoise
+MAKE gtest-parallel
+cd linenoise && make
+MAKE libvalkey
+cd libvalkey && make static SDS_INCLUDE_DIR=../../src/
+MAKE hdr_histogram
+cd hdr_histogram && make
+make[2]: Entering directory '/work/deps/libvalkey'
+make[2]: Entering directory '/work/deps/fpconv'
+qcc -Vgcc_ntoaarch64le  -Wall -Os -g -fPIC   -c  fpconv_dtoa.c 
+make[2]: Entering directory '/work/deps/lz4'
+qcc -Vgcc_ntoaarch64le  -Wall -Os -g  -DXXH_NAMESPACE=VALKEY_LZ4_ -fPIC -c lz4.c
+qcc -Vgcc_ntoaarch64le  -Wall -Os -g  -DXXH_NAMESPACE=VALKEY_LZ4_ -fPIC -c lz4hc.c
+qcc -Vgcc_ntoaarch64le  -Wall -Os -g  -DXXH_NAMESPACE=VALKEY_LZ4_ -fPIC -c lz4frame.c
+qcc -Vgcc_ntoaarch64le  -Wall -Os -g  -DXXH_NAMESPACE=VALKEY_LZ4_ -fPIC -c xxhash.c
+make[2]: Entering directory '/work/deps/linenoise'
+qcc -Vgcc_ntoaarch64le  -Wall -Werror -Os -g   -c linenoise.c
+make[2]: Entering directory '/work/deps/hdr_histogram'
+qcc -Vgcc_ntoaarch64le -std=c99 -Wall -Os -g   -DHDR_MALLOC_INCLUDE=\"hdr_redis_malloc.h\" -c  hdr_histogram.c 
+mkdir -p obj
+mkdir -p lib
+qcc -Vgcc_ntoaarch64le -std=c99 -pedantic -O2 -fPIC -fvisibility=hidden  -DVALKEY_USE_THREADS -Wall -Wextra -pedantic -Wstrict-prototypes -Wwrite-strings -Wno-missing-field-initializers -Werror -g -ggdb  -Iinclude/valkey -I../../src/ -MMD -MP -c src/adlist.c -o obj/adlist.o
+ntoaarch64-ar rcs libfpconv.a fpconv_dtoa.o
+make[2]: Leaving directory '/work/deps/fpconv'
+qcc -Vgcc_ntoaarch64le -std=c99 -pedantic -O2 -fPIC -fvisibility=hidden  -DVALKEY_USE_THREADS -Wall -Wextra -pedantic -Wstrict-prototypes -Wwrite-strings -Wno-missing-field-initializers -Werror -g -ggdb  -Iinclude/valkey -I../../src/ -MMD -MP -c src/alloc.c -o obj/alloc.o
+qcc -Vgcc_ntoaarch64le -std=c99 -pedantic -O2 -fPIC -fvisibility=hidden  -DVALKEY_USE_THREADS -Wall -Wextra -pedantic -Wstrict-prototypes -Wwrite-strings -Wno-missing-field-initializers -Werror -g -ggdb  -Iinclude/valkey -I../../src/ -MMD -MP -c src/async.c -o obj/async.o
+ntoaarch64-ar rcs libhdrhistogram.a hdr_histogram.o
+make[2]: Leaving directory '/work/deps/hdr_histogram'
+qcc -Vgcc_ntoaarch64le -std=c99 -pedantic -O2 -fPIC -fvisibility=hidden  -DVALKEY_USE_THREADS -Wall -Wextra -pedantic -Wstrict-prototypes -Wwrite-strings -Wno-missing-field-initializers -Werror -g -ggdb  -Iinclude/valkey -I../../src/ -MMD -MP -c src/cluster.c -o obj/cluster.o
+make[2]: Leaving directory '/work/deps/linenoise'
+qcc -Vgcc_ntoaarch64le -std=c99 -pedantic -O2 -fPIC -fvisibility=hidden  -DVALKEY_USE_THREADS -Wall -Wextra -pedantic -Wstrict-prototypes -Wwrite-strings -Wno-missing-field-initializers -Werror -g -ggdb  -Iinclude/valkey -I../../src/ -MMD -MP -c src/command.c -o obj/command.o
+qcc -Vgcc_ntoaarch64le -std=c99 -pedantic -O2 -fPIC -fvisibility=hidden  -DVALKEY_USE_THREADS -Wall -Wextra -pedantic -Wstrict-prototypes -Wwrite-strings -Wno-missing-field-initializers -Werror -g -ggdb  -Iinclude/valkey -I../../src/ -MMD -MP -c src/conn.c -o obj/conn.o
+qcc -Vgcc_ntoaarch64le -std=c99 -pedantic -O2 -fPIC -fvisibility=hidden  -DVALKEY_USE_THREADS -Wall -Wextra -pedantic -Wstrict-prototypes -Wwrite-strings -Wno-missing-field-initializers -Werror -g -ggdb  -Iinclude/valkey -I../../src/ -MMD -MP -c src/crc16.c -o obj/crc16.o
+qcc -Vgcc_ntoaarch64le -std=c99 -pedantic -O2 -fPIC -fvisibility=hidden  -DVALKEY_USE_THREADS -Wall -Wextra -pedantic -Wstrict-prototypes -Wwrite-strings -Wno-missing-field-initializers -Werror -g -ggdb  -Iinclude/valkey -I../../src/ -MMD -MP -c src/dict.c -o obj/dict.o
+qcc -Vgcc_ntoaarch64le -std=c99 -pedantic -O2 -fPIC -fvisibility=hidden  -DVALKEY_USE_THREADS -Wall -Wextra -pedantic -Wstrict-prototypes -Wwrite-strings -Wno-missing-field-initializers -Werror -g -ggdb  -Iinclude/valkey -I../../src/ -MMD -MP -c src/net.c -o obj/net.o
+qcc -Vgcc_ntoaarch64le -std=c99 -pedantic -O2 -fPIC -fvisibility=hidden  -DVALKEY_USE_THREADS -Wall -Wextra -pedantic -Wstrict-prototypes -Wwrite-strings -Wno-missing-field-initializers -Werror -g -ggdb  -Iinclude/valkey -I../../src/ -MMD -MP -c src/read.c -o obj/read.o
+qcc -Vgcc_ntoaarch64le -std=c99 -pedantic -O2 -fPIC -fvisibility=hidden  -DVALKEY_USE_THREADS -Wall -Wextra -pedantic -Wstrict-prototypes -Wwrite-strings -Wno-missing-field-initializers -Werror -g -ggdb  -Iinclude/valkey -I../../src/ -MMD -MP -c src/sockcompat.c -o obj/sockcompat.o
+qcc -Vgcc_ntoaarch64le -std=c99 -pedantic -O2 -fPIC -fvisibility=hidden  -DVALKEY_USE_THREADS -Wall -Wextra -pedantic -Wstrict-prototypes -Wwrite-strings -Wno-missing-field-initializers -Werror -g -ggdb  -Iinclude/valkey -I../../src/ -MMD -MP -c src/valkey.c -o obj/valkey.o
+qcc -Vgcc_ntoaarch64le -std=c99 -pedantic -O2 -fPIC -fvisibility=hidden  -DVALKEY_USE_THREADS -Wall -Wextra -pedantic -Wstrict-prototypes -Wwrite-strings -Wno-missing-field-initializers -Werror -g -ggdb  -Iinclude/valkey -I../../src/ -MMD -MP -c src/vkutil.c -o obj/vkutil.o
+ntoaarch64-ar rcs liblz4.a lz4.o lz4hc.o lz4frame.o xxhash.o
+make[2]: Leaving directory '/work/deps/lz4'
+ntoaarch64-ar rcs lib/libvalkey.a obj/adlist.o obj/alloc.o obj/async.o obj/cluster.o obj/command.o obj/conn.o obj/crc16.o obj/dict.o obj/net.o obj/read.o obj/sockcompat.o obj/valkey.o obj/vkutil.o
+make[2]: Leaving directory '/work/deps/libvalkey'
+make[1]: Leaving directory '/work/deps'
+    CC allocator_defrag.o
+    CC ae.o
+    CC aof.o
+    CC acl.o
+    CC bgiteration.o
+    CC adlist.o
+    CC bio.o
+    CC anet.o
+    CC bitops.o
+    CC blocked.o
+    CC call_reply.o
+    CC childinfo.o
+    CC cluster.o
+    CC cluster_legacy.o
+    CC cluster_migrateslots.o
+    CC cluster_slot_stats.o
+    CC commandlog.o
+    CC commands.o
+    CC compression.o
+    CC compression_lz4.o
+    CC compression_zstd.o
+    CC compression_stream.o
+    CC config.o
+    CC connection.o
+    CC crc16.o
+    CC crc16_slottable.o
+    CC crc64.o
+    CC crccombine.o
+    CC crcspeed.o
+    CC db.o
+    CC debug.o
+    CC defrag.o
+    CC entry.o
+    CC eval.o
+    CC evict.o
+    CC expire.o
+    CC fbtree.o
+    CC fifo.o
+    CC forkless.o
+    CC functions.o
+    CC geo.o
+    CC geohash.o
+    CC geohash_helper.o
+    CC hashtable.o
+    CC hotkeys.o
+    CC space_saving.o
+    CC hyperloglog.o
+    CC intset.o
+    CC io_threads.o
+    CC latency.o
+    CC kvstore.o
+    CC lazyfree.o
+    CC listpack.o
+    CC localtime.o
+    CC logreqres.o
+    CC lolwut.o
+    CC lolwut5.o
+    CC lolwut6.o
+    CC lolwut9.o
+    CC lrulfu.o
+    CC lzf_c.o
+    CC lzf_d.o
+    CC memory_prefetch.o
+    CC memtest.o
+    CC module.o
+    CC monotonic.o
+    CC mt19937-64.o
+    CC multi.o
+    CC mutexqueue.o
+    CC networking.o
+    CC notify.o
+    CC object.o
+    CC ordered_index.o
+    CC pqsort.o
+    CC pubsub.o
+pqsort.c:49: warning: "min" redefined
+   49 | #define min(a, b)       (a) < (b) ? a : b
+      | 
+In file included from pqsort.c:43:
+/root/qnx800/target/qnx/usr/include/stdlib.h:248: note: this is the location of the previous definition
+  248 | #  define min(a,b) (((a) < (b)) ? (a) : (b))
+      | 
+    CC quicklist.o
+    CC rand.o
+    CC rax.o
+    CC rdb.o
+    CC rdb_transcoder.o
+    CC rdma.o
+    CC release.o
+    CC replication.o
+    CC resp_parser.o
+    CC rio.o
+    CC script.o
+    CC scripting_engine.o
+    CC sds.o
+    CC sentinel.o
+    CC server.o
+    CC setcpuaffinity.o
+    CC sha1.o
+    CC setproctitle.o
+    CC sha256.o
+    CC siphash.o
+    CC socket.o
+    CC sort.o
+    CC sparkline.o
+    CC strl.o
+    CC syncio.o
+    CC syscheck.o
+    CC t_hash.o
+    CC t_list.o
+    CC t_path_hash.o
+    CC t_set.o
+    CC t_stream.o
+    CC t_string.o
+    CC t_zset.o
+    CC threads_mngr.o
+    CC timeout.o
+    CC tls.o
+    CC tracking.o
+    CC unix.o
+    CC util.o
+    CC valkey-check-aof.o
+    CC valkey-check-rdb.o
+    CC valkey_strtod.o
+    CC vector.o
+    CC vset.o
+    CC ziplist.o
+    CC zipmap.o
+    CC zmalloc.o
+    CC queues.o
+    CC throttle_token_bucket.o
+    CC stat_calc.o
+    CC throttle_repl.o
+    CC throttle.o
+    CC trace/trace.o
+    CC trace/trace_aof.o
+    CC trace/trace_cluster.o
+    CC trace/trace_commands.o
+    CC trace/trace_db.o
+    CC trace/trace_rdb.o
+    CC trace/trace_server.o
+make -C modules/lua OPTIMIZATION="-O2" BUILD_LUA=""
+make[1]: Entering directory '/work/src/modules/lua'
+    CC cli_commands.o
+    CC cli_common.o
+    CC serverassert.o
+    CC [38:5:250m(LUA Module) debug_lua.c
+    CC [38:5:250m(LUA Module) engine_lua.c
+    CC [38:5:250m(LUA Module) function_lua.c
+    CC valkey-cli.o
+    CC [38:5:250m(LUA Module) list.c
+    CC fuzzer_client.o
+    CC fuzzer_command_generator.o
+    CC valkey-benchmark.o
+    CC [38:5:250m(LUA Module) script_lua.c
+    CC valkey-benchmark-dataset.o
+cd ../../../deps && make lua
+make[2]: Entering directory '/work/deps'
+MAKE lua
+cd lua/src && make all CFLAGS="-Wall -DLUA_ANSI -DENABLE_CJSON_GLOBAL -DLUA_USE_MKSTEMP  -fPIC -O2" MYLDFLAGS="" AR="ntoaarch64-ar rc"
+make[3]: Entering directory '/work/deps/lua/src'
+    CC [38:5:250m(LUA Lib) lapi.c
+    CC [38:5:250m(LUA Lib) lcode.c
+    CC [38:5:250m(LUA Lib) ldebug.c
+    CC [38:5:250m(LUA Lib) ldo.c
+    CC [38:5:250m(LUA Lib) ldump.c
+    CC [38:5:250m(LUA Lib) lfunc.c
+    CC [38:5:250m(LUA Lib) lgc.c
+    CC [38:5:250m(LUA Lib) llex.c
+    CC [38:5:250m(LUA Lib) lmem.c
+    CC [38:5:250m(LUA Lib) lobject.c
+    CC [38:5:250m(LUA Lib) lopcodes.c
+    CC [38:5:250m(LUA Lib) lparser.c
+    CC [38:5:250m(LUA Lib) lstate.c
+    CC [38:5:250m(LUA Lib) lstring.c
+    LINK valkey-benchmark
+    CC [38:5:250m(LUA Lib) ltable.c
+    CC [38:5:250m(LUA Lib) ltm.c
+    CC [38:5:250m(LUA Lib) lundump.c
+    CC [38:5:250m(LUA Lib) lvm.c
+    CC [38:5:250m(LUA Lib) lzio.c
+    CC [38:5:250m(LUA Lib) strbuf.c
+    CC [38:5:250m(LUA Lib) fpconv.c
+    CC [38:5:250m(LUA Lib) lauxlib.c
+    CC [38:5:250m(LUA Lib) lbaselib.c
+    CC [38:5:250m(LUA Lib) ldblib.c
+    CC [38:5:250m(LUA Lib) liolib.c
+    CC [38:5:250m(LUA Lib) lmathlib.c
+    CC [38:5:250m(LUA Lib) loslib.c
+    CC [38:5:250m(LUA Lib) ltablib.c
+    CC [38:5:250m(LUA Lib) lstrlib.c
+    CC [38:5:250m(LUA Lib) loadlib.c
+    CC [38:5:250m(LUA Lib) linit.c
+    CC [38:5:250m(LUA Lib) lua_cjson.c
+    CC [38:5:250m(LUA Lib) lua_struct.c
+    CC [38:5:250m(LUA Lib) lua_cmsgpack.c
+    LINK valkey-cli
+    CC [38:5:250m(LUA Lib) lua_bit.c
+    CC [38:5:250m(LUA Lib) lua.c
+    CC [38:5:250m(LUA Lib) luac.c
+    CC [38:5:250m(LUA Lib) print.c
+    ARCHIVE liblua.a
+    ARCHIVE liblua.a
+    LINK lua
+    LINK luac
+make[3]: Leaving directory '/work/deps/lua/src'
+make[2]: Leaving directory '/work/deps'
+    LINK libvalkeylua.a
+make[1]: Leaving directory '/work/src/modules/lua'
+    LINK valkey-server
+make: Leaving directory '/work/src'
+src/valkey-server:    ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=8b9989cf02ab82779f84f6bc3dce11ec, with debug_info, not stripped
+src/valkey-cli:       ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=76db7338d009d6f1644e2292f522ec50, with debug_info, not stripped
+src/valkey-benchmark: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=2d73f8fecc7ac552b3999f8e25fc622b, with debug_info, not stripped
+== ok: QNX 8.0 aarch64le binaries in ./build/valkey/src

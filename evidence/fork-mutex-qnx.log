@@ -1,0 +1,7 @@
+# ./fork-mutex   (QNX 8.0.0 aarch64le)
+parent: locked the mutex, now fork()
+child:  pthread_mutex_unlock -> 1 (Operation not permitted)
+child:  pthread_mutex_trylock -> 16 (Resource busy)  <- a blocking lock here never returns
+fixed:  unlock before fork()
+child:  pthread_mutex_lock -> 0 (ok)
+child:  pthread_mutex_unlock -> 0 (ok)

@@ -1,0 +1,18 @@
+$ ssh root@qnxport-target "cd /data/home/root/valkey && sh smoke-test.sh"
+== QNX qnxport-target 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le
+Valkey server v=9.2.2 sha=c9494773:1 malloc=libc bits=64 build=e741a4692d881520
+ok    daemonized server answers PING
+ok    SET
+ok    GET
+ok    INCR
+ok    LRANGE
+ok    Lua EVAL
+ok    INFO os
+ok    event loop
+ok    BGSAVE
+ok    BGSAVE with a 1.6 MB value
+SET: 1973.04 requests per second, p50=112.255 msec
+GET: 2245.51 requests per second, p50=94.719 msec
+
+ok    300 clients, none rejected
+== 0 failure(s)
