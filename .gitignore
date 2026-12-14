@@ -1,0 +1,4 @@
+build/
+*.rdb
+*.log
+.DS_Store
