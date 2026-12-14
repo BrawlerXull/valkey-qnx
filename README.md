@@ -5,7 +5,7 @@ fork of Redis), to **QNX 8.0** on aarch64le. `valkey-server`, `valkey-cli` and `
 SDP's `qcc` and run on QNX 8.0: daemonized server, Lua scripting, background saves of large values, and 300 concurrent clients.
 
 - **Upstream project:** https://github.com/valkey-io/valkey (referenced by URL; this repository does not copy its history)
-- **Upstream:** contributed to the QNX 8.0 support discussion, [valkey-io/valkey#5722](https://github.com/valkey-io/valkey/issues/5722). See [Upstream](#upstream)
+- **Upstream:** findings contributed to the QNX 8.0 support discussion, [valkey-io/valkey#5722](https://github.com/valkey-io/valkey/issues/5722#issuecomment-7709562735). See [Upstream](#upstream)
 - **Ported release:** tag `9.2.2`. The same changes also apply to current `unstable`.
 - **Size of the port:** 8 files, +64/−5 lines. No new files in the Valkey tree, nothing vendored.
 
@@ -111,7 +111,7 @@ suite on the target (`runtest` needs `tclsh`, which the QNX image does not have)
 QNX 8.0 support is already being discussed upstream in [valkey-io/valkey#5722](https://github.com/valkey-io/valkey/issues/5722),
 from an independent and more complete port (a native `ionotify()` event loop instead of a larger `select()` set, and
 Valkey's test suite run against QNX). The Valkey and qnx-ports maintainers asked for one joint proposal, so this port
-was offered there as input instead of a competing pull request: an independent confirmation on aarch64le of the
+was offered there as input instead of a competing pull request ([the comment](https://github.com/valkey-io/valkey/issues/5722#issuecomment-7709562735)): an independent confirmation on aarch64le of the
 `fork()`/GIL hang (11), the `FD_SETSIZE` failure (10) and the stack overflow (12), plus the header clashes that `qcc`
 hit on this target (2, 4, 7, 8).
 
